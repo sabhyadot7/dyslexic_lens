@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dyslexia Lens</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap');
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg: #1e1b2e;
+      --surface: #2a2640;
+      --surface2: #332f4d;
+      --accent: #f5a623;
+      --accent2: #7c6af7;
+      --green: #4ade80;
+      --red: #f87171;
+      --text: #f0eeff;
+      --muted: #9490b5;
+      --radius: 10px;
+    }
+
+    body {
+      width: 300px;
+      background: var(--bg);
+      font-family: 'Nunito', sans-serif;
+      color: var(--text);
+      padding: 16px;
+      user-select: none;
+    }
+
+    /* Header */
+    .header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .logo {
+      width: 36px;
+      height: 36px;
+      background: linear-gradient(135deg, var(--accent2), var(--accent));
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+
+    .header-text h1 {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.1;
+    }
+
+    .header-text p {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    /* Status pill */
+    #status {
+      background: var(--surface);
+      border: 1px solid var(--surface2);
+      border-radius: 20px;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+      text-align: center;
+      margin-bottom: 14px;
+      min-height: 30px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s;
+    }
+
+    /* Section labels */
+    .section-label {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 6px;
+      margin-top: 12px;
+    }
+
+    /* Main buttons grid */
+    .btn-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .btn {
+      background: var(--surface);
+      border: 1px solid var(--surface2);
+      border-radius: var(--radius);
+      padding: 10px 8px;
+      cursor: pointer;
+      font-family: 'Nunito', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      transition: background 0.15s, transform 0.1s, border-color 0.15s;
+      text-align: center;
+      line-height: 1.2;
+    }
+
+    .btn:hover {
+      background: var(--surface2);
+      transform: translateY(-1px);
+    }
+
+    .btn:active {
+      transform: translateY(0);
+    }
+
+    .btn-icon {
+      font-size: 20px;
+    }
+
+    .btn.accent {
+      background: linear-gradient(135deg, rgba(124,106,247,0.25), rgba(245,166,35,0.15));
+      border-color: var(--accent2);
+    }
+
+    .btn.accent:hover {
+      background: linear-gradient(135deg, rgba(124,106,247,0.4), rgba(245,166,35,0.25));
+    }
+
+    .btn.danger {
+      background: rgba(248, 113, 113, 0.1);
+      border-color: rgba(248, 113, 113, 0.3);
+    }
+
+    .btn.danger:hover {
+      background: rgba(248, 113, 113, 0.2);
+    }
+
+    .btn.full-width {
+      grid-column: 1 / -1;
+      flex-direction: row;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px;
+    }
+
+    /* API Key section */
+    .api-row {
+      display: flex;
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    input[type="password"], input[type="text"] {
+      flex: 1;
+      background: var(--surface);
+      border: 1px solid var(--surface2);
+      border-radius: var(--radius);
+      padding: 8px 10px;
+      font-family: 'Nunito', sans-serif;
+      font-size: 12px;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    input:focus {
+      border-color: var(--accent2);
+    }
+
+    input::placeholder {
+      color: var(--muted);
+    }
+
+    .save-btn {
+      background: var(--accent2);
+      border: none;
+      border-radius: var(--radius);
+      padding: 8px 12px;
+      cursor: pointer;
+      font-family: 'Nunito', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      color: white;
+      transition: opacity 0.2s, transform 0.1s;
+    }
+
+    .save-btn:hover { opacity: 0.85; transform: translateY(-1px); }
+    .save-btn:active { transform: translateY(0); }
+
+    /* Divider */
+    .divider {
+      border: none;
+      border-top: 1px solid var(--surface2);
+      margin: 14px 0 0;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <div class="header">
+    <div class="logo">🔍</div>
+    <div class="header-text">
+      <h1>Dyslexia Lens</h1>
+      <p>Accessible reading assistant</p>
+    </div>
+  </div>
+
+  <!-- Status -->
+  <div id="status">Ready ✨</div>
+
+  <!-- Reading Tools -->
+  <div class="section-label">Reading Tools</div>
+  <div class="btn-grid">
+    <button class="btn accent" id="dyslexic">
+      <span class="btn-icon">🅞</span>
+      Dyslexic Font
+    </button>
+    <button class="btn" id="ruler">
+      <span class="btn-icon">📏</span>
+      Orange Ruler
+    </button>
+    <button class="btn full-width" id="summarize">
+      <span class="btn-icon">📝</span>
+      Summarize Page (AI)
+    </button>
+    <button class="btn danger full-width" id="restore">
+      <span class="btn-icon">🔄</span>
+      Restore Original
+    </button>
+  </div>
+
+  <!-- API Key -->
+  <hr class="divider" />
+  <div class="section-label" style="margin-top:10px;">Backend API Key</div>
+  <div class="api-row">
+    <input type="password" id="key" placeholder="Groq API key..." />
+    <button class="save-btn" id="save">Save</button>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "Dyslexia Lens",
+  "version": "1.1",
+  "description": "Accessible reading assistant with AI simplification",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "tabs",
+    "storage" 
+  ],
+  "action": {
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "css": ["styles.css"]
+    }
+  ],
+  "host_permissions": [
+    "http://localhost:5000/*"
+  ]
+}
